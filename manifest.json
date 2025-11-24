@@ -1,0 +1,58 @@
+{
+  "name": "Windsurf Travel - AI Trip Planner",
+  "short_name": "Windsurf Travel",
+  "description": "Your AI-powered travel companion for creating personalized itineraries",
+  "start_url": "/",
+  "display": "standalone",
+  "background_color": "#1a1a2e",
+  "theme_color": "#00bcd4",
+  "orientation": "portrait-primary",
+  "icons": [
+    {
+      "src": "data:image/svg+xml,%3Csvg width='192' height='192' viewBox='0 0 192 192' fill='none' xmlns='http://www.w3.org/2000/svg'%3E%3Crect width='192' height='192' rx='40' fill='%2300bcd4'/%3E%3Cpath d='M96 48L134 72V120L96 144L58 120V72L96 48Z' stroke='white' stroke-width='8' fill='none'/%3E%3Cpath d='M96 48V144M58 72L134 120M134 72L58 120' stroke='white' stroke-width='8'/%3E%3C/svg%3E",
+      "sizes": "192x192",
+      "type": "image/svg+xml",
+      "purpose": "any maskable"
+    },
+    {
+      "src": "data:image/svg+xml,%3Csvg width='512' height='512' viewBox='0 0 512 512' fill='none' xmlns='http://www.w3.org/2000/svg'%3E%3Crect width='512' height='512' rx='100' fill='%2300bcd4'/%3E%3Cpath d='M256 128L358 192V320L256 384L154 320V192L256 128Z' stroke='white' stroke-width='20' fill='none'/%3E%3Cpath d='M256 128V384M154 192L358 320M358 192L154 320' stroke='white' stroke-width='20'/%3E%3C/svg%3E",
+      "sizes": "512x512",
+      "type": "image/svg+xml",
+      "purpose": "any maskable"
+    }
+  ],
+  "categories": ["travel", "lifestyle", "productivity"],
+  "screenshots": [
+    {
+      "src": "data:image/svg+xml,%3Csvg width='540' height='720' xmlns='http://www.w3.org/2000/svg'%3E%3Crect width='540' height='720' fill='%23667eea'/%3E%3Ctext x='50%25' y='50%25' text-anchor='middle' fill='white' font-size='24' font-family='Arial'%3EWindsurf Travel%3C/text%3E%3C/svg%3E",
+      "sizes": "540x720",
+      "type": "image/svg+xml"
+    }
+  ],
+  "shortcuts": [
+    {
+      "name": "New Trip",
+      "url": "/#home",
+      "description": "Start planning a new trip"
+    },
+    {
+      "name": "My Trips",
+      "url": "/#saved",
+      "description": "View saved itineraries"
+    },
+    {
+      "name": "Trip Dashboard",
+      "url": "/#dashboard",
+      "description": "Manage all your trips"
+    }
+  ],
+  "share_target": {
+    "action": "/share",
+    "method": "GET",
+    "params": {
+      "title": "title",
+      "text": "text",
+      "url": "url"
+    }
+  }
+}

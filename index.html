@@ -1,0 +1,408 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0, user-scalable=yes">
+    <title>Windsurf Travel - Your Adventure Awaits</title>
+    
+    <!-- PWA Meta Tags -->
+    <meta name="application-name" content="Windsurf Travel">
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+    <meta name="apple-mobile-web-app-title" content="Windsurf Travel">
+    <meta name="mobile-web-app-capable" content="yes">
+    <meta name="theme-color" content="#00bcd4">
+    <meta name="description" content="AI-powered travel planner for creating personalized itineraries">
+    
+    <!-- PWA Manifest -->
+    <link rel="manifest" href="manifest.json">
+    
+    <!-- Favicon -->
+    <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg width='32' height='32' viewBox='0 0 32 32' fill='none' xmlns='http://www.w3.org/2000/svg'%3E%3Crect width='32' height='32' rx='6' fill='%2300bcd4'/%3E%3Cpath d='M16 8L22.5 12V20L16 24L9.5 20V12L16 8Z' stroke='white' stroke-width='2' fill='none'/%3E%3Cpath d='M16 8V24M9.5 12L22.5 20M22.5 12L9.5 20' stroke='white' stroke-width='2'/%3E%3C/svg%3E">
+    
+    <!-- Apple Touch Icons -->
+    <link rel="apple-touch-icon" href="data:image/svg+xml,%3Csvg width='180' height='180' viewBox='0 0 180 180' fill='none' xmlns='http://www.w3.org/2000/svg'%3E%3Crect width='180' height='180' rx='40' fill='%2300bcd4'/%3E%3Cpath d='M90 45L126 67.5V112.5L90 135L54 112.5V67.5L90 45Z' stroke='white' stroke-width='8' fill='none'/%3E%3Cpath d='M90 45V135M54 67.5L126 112.5M126 67.5L54 112.5' stroke='white' stroke-width='8'/%3E%3C/svg%3E">
+    
+    <link rel="stylesheet" href="styles.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <!-- Leaflet for interactive maps -->
+    <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" />
+    <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+    <!-- jsPDF for PDF generation -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js"></script>
+    <!-- Stripe.js -->
+    <script src="https://js.stripe.com/v3/"></script>
+</head>
+<body>
+    <!-- Navigation -->
+    <nav class="navbar">
+        <div class="container">
+            <div class="nav-content">
+                <div class="logo">
+                    <svg width="40" height="40" viewBox="0 0 40 40" fill="none" xmlns="http://www.w3.org/2000/svg">
+                        <path d="M20 5L35 12.5V27.5L20 35L5 27.5V12.5L20 5Z" stroke="currentColor" stroke-width="2" fill="none"/>
+                        <path d="M20 5V35M5 12.5L35 27.5M35 12.5L5 27.5" stroke="currentColor" stroke-width="2"/>
+                    </svg>
+                    <span>Windsurf Travel</span>
+                </div>
+                <ul class="nav-links" id="primaryNavigation">
+                    <li><a href="#home">Home</a></li>
+                    <li><a href="#dashboard">Dashboard</a></li>
+                    <li><a href="#saved">My Trips</a></li>
+                    <li><a href="#itinerary">AI Itinerary</a></li>
+                    <li><a href="#" onclick="showAffiliateSetup(); return false;">💰 Monetize</a></li>
+                    <li><a href="#" onclick="showStripePricing(); return false;">💳 Premium</a></li>
+                    <li><a href="#about">About</a></li>
+                    <li><a href="#contact">Contact</a></li>
+                </ul>
+                <div class="nav-controls">
+                    <button id="darkModeToggle" class="dark-mode-toggle" title="Toggle Dark Mode">
+                        <svg class="sun-icon" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                            <circle cx="12" cy="12" r="5"/>
+                            <line x1="12" y1="1" x2="12" y2="3"/>
+                            <line x1="12" y1="21" x2="12" y2="23"/>
+                            <line x1="4.22" y1="4.22" x2="5.64" y2="5.64"/>
+                            <line x1="18.36" y1="18.36" x2="19.78" y2="19.78"/>
+                            <line x1="1" y1="12" x2="3" y2="12"/>
+                            <line x1="21" y1="12" x2="23" y2="12"/>
+                            <line x1="4.22" y1="19.78" x2="5.64" y2="18.36"/>
+                            <line x1="18.36" y1="5.64" x2="19.78" y2="4.22"/>
+                        </svg>
+                        <svg class="moon-icon" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                            <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/>
+                        </svg>
+                    </button>
+                </div>
+                <button class="mobile-menu-btn" id="mobileMenuBtn" aria-label="Toggle navigation menu" aria-controls="primaryNavigation" aria-expanded="false">
+                    <span></span>
+                    <span></span>
+                    <span></span>
+                </button>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <section class="hero" id="home">
+        <div class="hero-overlay"></div>
+        <div class="container">
+            <div class="hero-content">
+                <h1 class="hero-title">Discover Your Next Adventure</h1>
+                <p class="hero-subtitle">Explore breathtaking destinations with Windsurf Travel</p>
+                
+                <!-- Search Form -->
+                <div class="search-card">
+                    <form class="search-form" id="searchForm">
+                        <div class="form-group form-group-inline">
+                            <div class="inline-field country-inline">
+                                <label for="country">Country</label>
+                                <select id="country" required>
+                                    <option value="">Select Country</option>
+                                </select>
+                            </div>
+                            <div class="inline-field city-inline">
+                                <label for="city">Cities (select multiple)</label>
+                                <div class="city-select-row">
+                                    <select id="city" disabled>
+                                        <option value="">Select City</option>
+                                    </select>
+                                    <button type="button" id="addCityBtn" class="btn-add-city" disabled>+ Add City</button>
+                                </div>
+                            </div>
+                            <div class="inline-field language-inline">
+                                <label for="languageSelector">Language</label>
+                                <select id="languageSelector" class="inline-select" title="Language">
+                                    <option value="en">🇬🇧 EN</option>
+                                    <option value="es">🇪🇸 ES</option>
+                                    <option value="fr">🇫🇷 FR</option>
+                                    <option value="zh">🇨🇳 中文</option>
+                                    <option value="ja">🇯🇵 日本語</option>
+                                </select>
+                            </div>
+                            <div class="inline-field currency-inline">
+                                <label for="currencySelector">Currency</label>
+                                <select id="currencySelector" class="inline-select" title="Currency">
+                                    <option value="USD">$ USD</option>
+                                    <option value="EUR">€ EUR</option>
+                                    <option value="GBP">£ GBP</option>
+                                    <option value="JPY">¥ JPY</option>
+                                    <option value="CNY">¥ CNY</option>
+                                    <option value="AUD">$ AUD</option>
+                                    <option value="CAD">$ CAD</option>
+                                    <option value="SGD">$ SGD</option>
+                                </select>
+                            </div>
+                        </div>
+                        <div class="form-group form-group-full">
+                            <div id="selectedCities" class="selected-cities"></div>
+                        </div>
+                        <div class="form-group">
+                            <label for="checkIn">Check-in</label>
+                            <input type="date" id="checkIn" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="checkOut">Check-out</label>
+                            <input type="date" id="checkOut" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="guests">Guests</label>
+                            <select id="guests">
+                                <option value="1">1 Guest</option>
+                                <option value="2">2 Guests</option>
+                                <option value="3">3 Guests</option>
+                                <option value="4">4 Guests</option>
+                                <option value="5">5+ Guests</option>
+                            </select>
+                        </div>
+                        <div class="form-group">
+                            <label for="budget">Budget</label>
+                            <select id="budget">
+                                <option value="budget">Budget ($15-70/night)</option>
+                                <option value="moderate" selected>Moderate ($80-220/night)</option>
+                                <option value="luxury">Luxury ($300+/night)</option>
+                            </select>
+                        </div>
+                        <button type="submit" class="btn-primary">Search</button>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Multi-Trip Dashboard Section -->
+    <section class="trip-dashboard" id="dashboard">
+        <div class="container">
+            <h2 class="section-title">📊 Trip Dashboard</h2>
+            <p class="section-subtitle">Manage all your upcoming and past trips in one place</p>
+            
+            <!-- Dashboard Stats -->
+            <div class="dashboard-stats">
+                <div class="stat-card">
+                    <div class="stat-icon">✈️</div>
+                    <div class="stat-value" id="totalTrips">0</div>
+                    <div class="stat-label">Total Trips</div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-icon">📍</div>
+                    <div class="stat-value" id="totalDestinations">0</div>
+                    <div class="stat-label">Destinations</div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-icon">🗓️</div>
+                    <div class="stat-value" id="upcomingTrips">0</div>
+                    <div class="stat-label">Upcoming</div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-icon">🌍</div>
+                    <div class="stat-value" id="countriesVisited">0</div>
+                    <div class="stat-label">Countries</div>
+                </div>
+            </div>
+            
+            <!-- Trip Filters -->
+            <div class="trip-filters">
+                <button class="filter-btn active" data-filter="all">All Trips</button>
+                <button class="filter-btn" data-filter="upcoming">Upcoming</button>
+                <button class="filter-btn" data-filter="ongoing">Ongoing</button>
+                <button class="filter-btn" data-filter="past">Past</button>
+            </div>
+            
+            <!-- Trip Cards -->
+            <div id="dashboardTripsList" class="dashboard-trips-grid">
+                <!-- Trips will be dynamically loaded here -->
+            </div>
+        </div>
+    </section>
+
+    <!-- Saved Itineraries Section -->
+    <section class="saved-itineraries" id="saved">
+        <div class="container">
+            <h2 class="section-title">My Saved Itineraries</h2>
+            <p class="section-subtitle">Your travel plans are always here when you need them</p>
+            
+            <div id="savedItinerariesList" class="saved-itineraries-grid">
+                <!-- Saved itineraries will be dynamically loaded here -->
+            </div>
+        </div>
+    </section>
+
+    <!-- AI Itinerary Section -->
+    <section class="itinerary" id="itinerary">
+        <div class="container">
+            <h2 class="section-title">Your AI-Generated Itinerary</h2>
+            <p class="section-subtitle">Personalized travel plans created just for you</p>
+            
+            <!-- View Toggle -->
+            <div id="viewToggle" class="view-toggle">
+                <button class="toggle-btn active" id="listViewBtn" onclick="switchToListView()">
+                    📋 List View
+                </button>
+                <button class="toggle-btn" id="mapViewBtn" onclick="switchToMapView()">
+                    🗺️ Map View
+                </button>
+            </div>
+            
+            <div id="itineraryContent" class="itinerary-content">
+                <div class="itinerary-placeholder">
+                    <div class="placeholder-icon">🤖</div>
+                    <h3>Select your destination to generate an itinerary</h3>
+                    <p>Choose a country and city from the search form above, and our AI will create a personalized travel itinerary for you.</p>
+                </div>
+            </div>
+            
+            <!-- Map View Container -->
+            <div id="mapViewContainer" class="map-view-container">
+                <div id="itineraryMap" class="itinerary-map"></div>
+                <div class="map-legend">
+                    <h4>📍 Legend</h4>
+                    <div class="legend-item">
+                        <span class="legend-icon morning">🌅</span>
+                        <span>Morning Activities</span>
+                    </div>
+                    <div class="legend-item">
+                        <span class="legend-icon afternoon">☀️</span>
+                        <span>Afternoon Activities</span>
+                    </div>
+                    <div class="legend-item">
+                        <span class="legend-icon evening">🌙</span>
+                        <span>Evening Activities</span>
+                    </div>
+                    <div class="legend-item">
+                        <span class="legend-icon hotel">🏨</span>
+                        <span>Hotel Location</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Save Modal -->
+    <div id="saveModal" class="modal">
+        <div class="modal-content save-modal">
+            <div class="modal-header">
+                <h3>💾 Save Your Trip</h3>
+                <button class="modal-close" onclick="closeSaveModal()">×</button>
+            </div>
+            <form onsubmit="handleSaveSubmit(event)" class="save-form">
+                <div class="form-group">
+                    <label for="itineraryName">Give your trip a name:</label>
+                    <input 
+                        type="text" 
+                        id="itineraryName" 
+                        placeholder="e.g., Summer 2025 Japan Adventure"
+                        maxlength="50"
+                        required
+                    />
+                </div>
+                <div class="modal-actions">
+                    <button type="button" class="btn-secondary" onclick="closeSaveModal()">Cancel</button>
+                    <button type="submit" class="btn-primary">💾 Save Trip</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <!-- Price Comparison Modal -->
+    <div id="priceModal" class="modal">
+        <div class="modal-content price-modal">
+            <div class="modal-header">
+                <h3 id="priceModalTitle">💰 Compare Prices</h3>
+                <button class="modal-close" onclick="closePriceModal()">×</button>
+            </div>
+            <div id="priceModalContent" class="price-modal-content">
+                <!-- Booking platforms will be dynamically loaded here -->
+            </div>
+        </div>
+    </div>
+
+    <!-- Features Section -->
+    <section class="features" id="about">
+        <div class="container">
+            <h2 class="section-title">Why Choose Windsurf Travel?</h2>
+            
+            <div class="features-grid">
+                <div class="feature-card">
+                    <div class="feature-icon">🌍</div>
+                    <h3>Global Destinations</h3>
+                    <p>Access to over 1000+ destinations worldwide</p>
+                </div>
+                <div class="feature-card">
+                    <div class="feature-icon">💰</div>
+                    <h3>Best Price Guarantee</h3>
+                    <p>We match any lower price you find</p>
+                </div>
+                <div class="feature-card">
+                    <div class="feature-icon">⭐</div>
+                    <h3>Top-Rated Service</h3>
+                    <p>4.9/5 stars from 10,000+ reviews</p>
+                </div>
+                <div class="feature-card">
+                    <div class="feature-icon">🛡️</div>
+                    <h3>Secure Booking</h3>
+                    <p>100% secure payment processing</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Newsletter Section -->
+    <section class="newsletter" id="contact">
+        <div class="container">
+            <div class="newsletter-content">
+                <h2>Stay Updated</h2>
+                <p>Subscribe to our newsletter for exclusive deals and travel tips</p>
+                <form class="newsletter-form" id="newsletterForm">
+                    <input type="email" placeholder="Enter your email" required>
+                    <button type="submit" class="btn-primary">Subscribe</button>
+                </form>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-section">
+                    <h3>Windsurf Travel</h3>
+                    <p>Your trusted partner for unforgettable adventures around the globe.</p>
+                </div>
+                <div class="footer-section">
+                    <h4>Quick Links</h4>
+                    <ul>
+                        <li><a href="#itinerary">AI Itinerary</a></li>
+                        <li><a href="#about">About Us</a></li>
+                        <li><a href="#contact">Contact</a></li>
+                    </ul>
+                </div>
+                <div class="footer-section">
+                    <h4>Support</h4>
+                    <ul>
+                        <li><a href="#">Help Center</a></li>
+                        <li><a href="#">Terms of Service</a></li>
+                        <li><a href="#">Privacy Policy</a></li>
+                        <li><a href="#">FAQ</a></li>
+                    </ul>
+                </div>
+                <div class="footer-section">
+                    <h4>Connect</h4>
+                    <ul>
+                        <li><a href="#">Facebook</a></li>
+                        <li><a href="#">Instagram</a></li>
+                        <li><a href="#">Twitter</a></li>
+                        <li><a href="#">LinkedIn</a></li>
+                    </ul>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p>&copy; 2025 Windsurf Travel. All rights reserved.</p>
+            </div>
+        </div>
+    </footer>
+
+    <script src="script.js"></script>
+</body>
+</html>

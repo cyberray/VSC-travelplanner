@@ -1,0 +1,29 @@
+{
+  "name": "windsurf-travel",
+  "version": "1.0.0",
+  "description": "A modern travel booking and planning application",
+  "main": "index.html",
+  "scripts": {
+    "start": "npx serve . -l 8080",
+    "dev": "npx serve . -l 8080"
+  },
+  "keywords": [
+    "travel",
+    "booking",
+    "windsurf",
+    "vacation",
+    "planning"
+  ],
+  "author": "",
+  "license": "MIT",
+  "devDependencies": {
+    "serve": "^14.2.0"
+  },
+  "dependencies": {
+    "body-parser": "^2.2.0",
+    "cors": "^2.8.5",
+    "dotenv": "^17.2.3",
+    "express": "^5.1.0",
+    "stripe": "^20.0.0"
+  }
+}

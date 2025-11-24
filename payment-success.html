@@ -1,0 +1,221 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Payment Successful - Windsurf Travel</title>
+    <link rel="stylesheet" href="styles.css">
+    <style>
+        .success-container {
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            padding: 20px;
+        }
+        
+        .success-card {
+            background: white;
+            border-radius: 25px;
+            padding: 50px;
+            max-width: 600px;
+            text-align: center;
+            box-shadow: 0 20px 60px rgba(0, 0, 0, 0.3);
+        }
+        
+        .success-icon {
+            font-size: 80px;
+            margin-bottom: 20px;
+            animation: scaleIn 0.5s ease-out;
+        }
+        
+        @keyframes scaleIn {
+            from {
+                transform: scale(0);
+                opacity: 0;
+            }
+            to {
+                transform: scale(1);
+                opacity: 1;
+            }
+        }
+        
+        .success-card h1 {
+            color: #2ecc71;
+            font-size: 36px;
+            margin: 0 0 15px 0;
+        }
+        
+        .success-card p {
+            color: #666;
+            font-size: 18px;
+            line-height: 1.6;
+            margin-bottom: 30px;
+        }
+        
+        .order-details {
+            background: #f8f9fa;
+            border-radius: 15px;
+            padding: 25px;
+            margin: 30px 0;
+            text-align: left;
+        }
+        
+        .order-details h3 {
+            margin-top: 0;
+            color: #2c3e50;
+        }
+        
+        .detail-row {
+            display: flex;
+            justify-content: space-between;
+            padding: 10px 0;
+            border-bottom: 1px solid #e0e0e0;
+        }
+        
+        .detail-row:last-child {
+            border-bottom: none;
+        }
+        
+        .detail-label {
+            font-weight: 600;
+            color: #555;
+        }
+        
+        .detail-value {
+            color: #2c3e50;
+        }
+        
+        .action-buttons {
+            display: flex;
+            gap: 15px;
+            justify-content: center;
+            flex-wrap: wrap;
+        }
+        
+        .btn-primary-success {
+            padding: 15px 40px;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            text-decoration: none;
+            border-radius: 12px;
+            font-weight: 600;
+            font-size: 16px;
+            transition: all 0.3s ease;
+            display: inline-block;
+        }
+        
+        .btn-primary-success:hover {
+            transform: scale(1.05);
+            box-shadow: 0 8px 20px rgba(102, 126, 234, 0.4);
+        }
+        
+        .btn-secondary {
+            padding: 15px 40px;
+            background: white;
+            color: #667eea;
+            border: 2px solid #667eea;
+            text-decoration: none;
+            border-radius: 12px;
+            font-weight: 600;
+            font-size: 16px;
+            transition: all 0.3s ease;
+            display: inline-block;
+        }
+        
+        .btn-secondary:hover {
+            background: #667eea;
+            color: white;
+        }
+        
+        .email-notice {
+            background: #e8f5e9;
+            border-left: 4px solid #2ecc71;
+            padding: 15px;
+            border-radius: 8px;
+            margin-top: 30px;
+            text-align: left;
+        }
+        
+        .email-notice strong {
+            color: #2ecc71;
+        }
+    </style>
+</head>
+<body>
+    <div class="success-container">
+        <div class="success-card">
+            <div class="success-icon">✅</div>
+            <h1>Payment Successful!</h1>
+            <p>Thank you for subscribing to Windsurf Travel Premium. Your account has been upgraded and you now have access to all premium features.</p>
+            
+            <div class="order-details" id="orderDetails">
+                <h3>📋 Order Details</h3>
+                <div class="detail-row">
+                    <span class="detail-label">Order ID:</span>
+                    <span class="detail-value" id="sessionId">Loading...</span>
+                </div>
+                <div class="detail-row">
+                    <span class="detail-label">Plan:</span>
+                    <span class="detail-value" id="planName">Premium Plan</span>
+                </div>
+                <div class="detail-row">
+                    <span class="detail-label">Status:</span>
+                    <span class="detail-value" style="color: #2ecc71; font-weight: 600;">Active</span>
+                </div>
+                <div class="detail-row">
+                    <span class="detail-label">Next Billing:</span>
+                    <span class="detail-value" id="nextBilling">30 days from today</span>
+                </div>
+            </div>
+            
+            <div class="email-notice">
+                <strong>📧 Confirmation Email Sent</strong><br>
+                We've sent a receipt and confirmation email to your inbox. Please check your email for more details.
+            </div>
+            
+            <div class="action-buttons" style="margin-top: 30px;">
+                <a href="index.html" class="btn-primary-success">🏠 Go to Dashboard</a>
+                <a href="index.html#itinerary" class="btn-secondary">✈️ Create Itinerary</a>
+            </div>
+            
+            <p style="margin-top: 30px; font-size: 14px; color: #999;">
+                Need help? Contact us at <a href="mailto:support@windsurftravel.com" style="color: #667eea;">support@windsurftravel.com</a>
+            </p>
+        </div>
+    </div>
+    
+    <script>
+        // Get session ID from URL
+        const urlParams = new URLSearchParams(window.location.search);
+        const sessionId = urlParams.get('session_id');
+        
+        if (sessionId) {
+            document.getElementById('sessionId').textContent = sessionId.substring(0, 20) + '...';
+            
+            // Store premium status in localStorage
+            localStorage.setItem('premiumUser', 'true');
+            localStorage.setItem('subscriptionSessionId', sessionId);
+            localStorage.setItem('premiumActivatedAt', new Date().toISOString());
+        } else {
+            document.getElementById('sessionId').textContent = 'N/A';
+        }
+        
+        // Calculate next billing date (30 days from now)
+        const nextBillingDate = new Date();
+        nextBillingDate.setDate(nextBillingDate.getDate() + 30);
+        document.getElementById('nextBilling').textContent = nextBillingDate.toLocaleDateString('en-US', {
+            year: 'numeric',
+            month: 'long',
+            day: 'numeric'
+        });
+        
+        // Confetti animation (optional)
+        setTimeout(() => {
+            // You can add confetti library here if desired
+            console.log('🎉 Premium activated successfully!');
+        }, 100);
+    </script>
+</body>
+</html>
