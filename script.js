@@ -242,26 +242,7 @@ const countriesAndCities = {
     "Finland": ["Helsinki", "Rovaniemi", "Tampere", "Turku"],
     "Vietnam": ["Hanoi", "Ho Chi Minh City", "Hoi An", "Da Nang", "Halong Bay", "Hue"],
     "Singapore": ["Singapore"],
-    // Stripe integration removed for security. If you need payments re-enabled,
-    // implement a secure backend and add publishable keys via environment variables.
-    let stripe = null; // payments disabled in frontend by default
-
-    function showStripePricing() {
-        alert('Payments are currently disabled for this build. Contact the project owner to re-enable.');
-    }
-
-    function showStripeSetupGuide() {
-        alert('Payments are currently disabled. Backend setup steps have been removed from the public repo.');
-    }
-
-    async function initiateStripeCheckout() {
-        alert('Payments disabled');
-    }
-
-    async function initiateStripePayment() {
-        alert('Payments disabled');
-    }
-    },
+    // Payments disabled in public build. Private payment helpers removed.
     "Kamakura": {
         morning: [
             { activity: "Visit Great Buddha (Kotoku-in Temple)", time: "8:00 AM - 10:30 AM", hours: "Open daily 8:00 AM - 5:30 PM (Oct-Mar to 5:00 PM)", address: "4-2-28 Hase, Kamakura, Kanagawa 248-0016", transport: "Enoden Line from Kamakura to Hase Station (7 min walk) | Bus: from Kamakura Station to Daibutsu-mae | Taxi: ¥1,200", zone: "Hase" },
@@ -8525,8 +8506,8 @@ priceId: 'price_ABC123', // Replace for each plan
                     </div>
                     <p>Create server endpoints to handle payments securely:</p>
                     <div class="code-example">
-// Example Node.js backend (app.js)
-const stripe = require('stripe')('sk_test_YOUR_SECRET_KEY');
+// Example Node.js backend (app.js) - removed secret from public file
+// Stripe initialization example removed for security (do not include keys in public files).
 
 app.post('/api/create-checkout-session', async (req, res) => {
     const session = await stripe.checkout.sessions.create({
