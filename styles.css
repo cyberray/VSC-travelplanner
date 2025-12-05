@@ -4480,26 +4480,144 @@ body.dark-mode .btn-feature {
    exposing payment implementation details. If you need the original
    styles for a private or internal deployment, keep them in a
    private branch or internal stylesheet. */
-    
-    .phrase-item {
+
+/* Restaurants / Services styles (Asia dataset) */
+.restaurants-filters {
+    margin: 18px 0;
+    display: flex;
+    gap: 12px;
+    align-items: center;
+    flex-wrap: wrap;
+}
+
+.restaurants-filters label {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    font-weight: 600;
+    color: var(--dark-color);
+}
+
+.restaurants-filters select {
+    padding: 0.45rem 0.6rem;
+    border-radius: 8px;
+    border: 2px solid var(--light-color);
+    background: var(--white);
+    font-family: 'Poppins', sans-serif;
+}
+
+.restaurants-filters input[type="checkbox"] {
+    width: 16px;
+    height: 16px;
+    cursor: pointer;
+    accent-color: var(--primary-color);
+}
+
+.services-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+    gap: 1.5rem;
+    margin-top: 1rem;
+}
+
+.restaurant-card {
+    background: var(--white);
+    border-radius: 12px;
+    padding: 1rem;
+    box-shadow: var(--shadow);
+    transition: transform 0.25s ease, box-shadow 0.25s ease;
+    display: flex;
+    flex-direction: column;
+    gap: 0.5rem;
+}
+
+.restaurant-card:hover {
+    transform: translateY(-6px);
+    box-shadow: var(--shadow-lg);
+}
+
+.restaurant-title {
+    font-size: 1.1rem;
+    font-weight: 700;
+    color: var(--dark-color);
+}
+
+.restaurant-meta {
+    display: flex;
+    gap: 0.5rem;
+    align-items: center;
+    color: var(--gray-color);
+    font-size: 0.9rem;
+}
+
+.service-tags {
+    display: flex;
+    gap: 0.5rem;
+    flex-wrap: wrap;
+    margin-top: 0.5rem;
+}
+
+.tag {
+    background: rgba(16, 185, 129, 0.1);
+    color: #059669;
+    padding: 0.25rem 0.5rem;
+    border-radius: 12px;
+    font-size: 0.8rem;
+    font-weight: 600;
+}
+
+.restaurant-desc {
+    color: var(--gray-color);
+    font-size: 0.95rem;
+    line-height: 1.3;
+    margin-top: 0.25rem;
+}
+
+.restaurant-actions {
+    margin-top: auto;
+    display: flex;
+    gap: 0.5rem;
+    align-items: center;
+}
+
+.restaurant-actions .btn-secondary,
+.restaurant-actions .btn-primary {
+    padding: 0.5rem 0.75rem;
+    font-size: 0.9rem;
+}
+
+/* Responsive tweaks for restaurants */
+@media (max-width: 768px) {
+    .restaurants-filters {
+        gap: 8px;
+    }
+
+    .services-grid {
         grid-template-columns: 1fr;
-        text-align: center;
     }
-    
-    .phrase-arrow {
-        transform: rotate(90deg);
-    }
-    
-    .embassy-finder {
-        flex-direction: column;
-    }
-    
-    .btn-embassy {
-        width: 100%;
-    }
-    
-    .checklist-actions {
-        flex-direction: column;
-    }
+}
+
+/* keep the small adjustments below */
+.phrase-item {
+    grid-template-columns: 1fr;
+    text-align: center;
+}
+
+.phrase-arrow {
+    transform: rotate(90deg);
+}
+
+.embassy-finder {
+    flex-direction: column;
+}
+
+.btn-embassy {
+    width: 100%;
+}
+
+.checklist-actions {
+    flex-direction: column;
+}
+
 }
 
