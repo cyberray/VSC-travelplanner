@@ -1,0 +1,98 @@
+[
+  {
+    "name": "Aoi Vegan Kitchen",
+    "country": "Japan",
+    "city": "Tokyo",
+    "cuisine": "Vegan Japanese",
+    "vegan": true,
+    "halal": false,
+    "gluten_free": false,
+    "address": "3-12-5 Jingumae, Shibuya, Tokyo",
+    "rating": 4.6,
+    "url": "https://example.com/aoi-vegan-kitchen"
+  },
+  {
+    "name": "Green Table Bangkok",
+    "country": "Thailand",
+    "city": "Bangkok",
+    "cuisine": "Vegan/Vegetarian",
+    "vegan": true,
+    "halal": false,
+    "gluten_free": true,
+    "address": "Sukhumvit 55, Bangkok",
+    "rating": 4.5,
+    "url": "https://example.com/green-table-bkk"
+  },
+  {
+    "name": "Al-Haramain Halal Kitchen",
+    "country": "Malaysia",
+    "city": "Kuala Lumpur",
+    "cuisine": "Malaysian/Halal",
+    "vegan": false,
+    "halal": true,
+    "gluten_free": false,
+    "address": "Jalan Bukit Bintang, KL",
+    "rating": 4.4,
+    "url": "https://example.com/al-haramain-kl"
+  },
+  {
+    "name": "Bali Gluten-Free Eats",
+    "country": "Indonesia",
+    "city": "Ubud",
+    "cuisine": "International (GF-friendly)",
+    "vegan": true,
+    "halal": false,
+    "gluten_free": true,
+    "address": "Monkey Forest Rd, Ubud, Bali",
+    "rating": 4.7,
+    "url": "https://example.com/bali-gf-eats"
+  },
+  {
+    "name": "The Halal Spoon",
+    "country": "Indonesia",
+    "city": "Jakarta",
+    "cuisine": "Halal Indonesian",
+    "vegan": false,
+    "halal": true,
+    "gluten_free": false,
+    "address": "SCBD, Jakarta",
+    "rating": 4.3,
+    "url": "https://example.com/halal-spoon-jkt"
+  },
+  {
+    "name": "Mumbai Vegan Hub",
+    "country": "India",
+    "city": "Mumbai",
+    "cuisine": "Indian Vegan",
+    "vegan": true,
+    "halal": false,
+    "gluten_free": false,
+    "address": "Colaba, Mumbai",
+    "rating": 4.5,
+    "url": "https://example.com/mumbai-vegan-hub"
+  },
+  {
+    "name": "Singapore GF Bakery",
+    "country": "Singapore",
+    "city": "Singapore",
+    "cuisine": "Bakery (Gluten-free)",
+    "vegan": false,
+    "halal": false,
+    "gluten_free": true,
+    "address": "Tanjong Pagar, Singapore",
+    "rating": 4.6,
+    "url": "https://example.com/sg-gf-bakery"
+  },
+  {
+    "name": "Seoul Halal Bites",
+    "country": "South Korea",
+    "city": "Seoul",
+    "cuisine": "Korean/Halal",
+    "vegan": false,
+    "halal": true,
+    "gluten_free": false,
+    "address": "Itaewon, Seoul",
+    "rating": 4.2,
+    "url": "https://example.com/seoul-halal-bites"
+  }
+]

@@ -215,6 +215,39 @@
         </div>
     </section>
 
+    <!-- Services / Restaurants Section -->
+    <section class="services" id="services">
+        <div class="container">
+            <h2 class="section-title">🍽️ Local Restaurants (Asia)</h2>
+            <p class="section-subtitle">Filter for vegan, halal, or gluten-free options across Asian countries.</p>
+
+            <div class="restaurants-filters" style="margin:18px 0; display:flex; gap:12px; align-items:center; flex-wrap:wrap;">
+                <label>
+                    Country:
+                    <select id="restaurantCountrySelect">
+                        <option value="">All Countries</option>
+                    </select>
+                </label>
+
+                <label style="display:flex;align-items:center; gap:6px;">
+                    <input type="checkbox" id="filterVegan"> Vegan
+                </label>
+                <label style="display:flex;align-items:center; gap:6px;">
+                    <input type="checkbox" id="filterHalal"> Halal
+                </label>
+                <label style="display:flex;align-items:center; gap:6px;">
+                    <input type="checkbox" id="filterGF"> Gluten-free
+                </label>
+
+                <button id="clearRestaurantFilters" class="btn-secondary">Clear</button>
+            </div>
+
+            <div id="restaurantsList" class="services-grid">
+                <!-- Restaurant cards will be rendered here -->
+            </div>
+        </div>
+    </section>
+
     <!-- Saved Itineraries Section -->
     <section class="saved-itineraries" id="saved">
         <div class="container">
@@ -401,6 +434,7 @@
         </div>
     </footer>
 
+    <script src="restaurants.js"></script>
     <script src="script.js"></script>
 </body>
 </html>
