@@ -173,7 +173,7 @@ What it does:
 Tech stack:
 - Vanilla JavaScript (no frameworks, 9K lines)
 - Service Workers for offline mode
-- Stripe for payments (bootstrapped)
+<!-- Stripe payment integration removed from public repo -->
 - Zero external APIs (all data embedded)
 
 Why I built it:
