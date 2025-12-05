@@ -86,17 +86,13 @@ body {
     display: flex;
     list-style: none;
     gap: 2rem;
+    flex-wrap: nowrap;
+    overflow-x: auto;
 }
 
 .nav-links a {
     color: var(--white);
     text-decoration: none;
-    
-    .hero {
-        min-height: 100vh;
-        align-items: flex-start;
-        padding: 110px 0 50px;
-    }
     font-weight: 500;
     transition: color 0.3s ease;
 }
@@ -269,11 +265,7 @@ body.dark-mode .currency-selector {
 
 .form-group-inline {
     grid-column: 1 / 5;
-    display: grid;
-    grid-template-columns: 1fr 1fr 1fr 1fr;
-    gap: 1rem;
-    align-items: flex-end;
-    width: 100%;
+    display: contents;
 }
 
 .form-group-full {
@@ -283,23 +275,22 @@ body.dark-mode .currency-selector {
 .inline-field {
     display: flex;
     flex-direction: column;
-    width: 100%;
 }
 
 .country-inline {
-    width: 100%;
+    grid-column: 1;
 }
 
 .city-inline {
-    width: 100%;
+    grid-column: 2;
 }
 
 .language-inline {
-    width: 100%;
+    grid-column: 3;
 }
 
 .currency-inline {
-    width: 100%;
+    grid-column: 4;
 }
 
 .inline-field label {
@@ -1138,14 +1129,20 @@ section {
     }
 
     .form-group-inline {
-        grid-template-columns: 1fr;
+        flex-direction: column;
+        align-items: stretch;
+    }
+
+    .inline-field {
+        flex: 1 1 auto;
+        min-width: auto;
     }
 
     .country-inline,
     .city-inline,
     .language-inline,
     .currency-inline {
-        grid-column: span 1;
+        flex: 1 1 auto;
     }
 
     .city-select-row {
